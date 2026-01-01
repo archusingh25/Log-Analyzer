@@ -1,0 +1,66 @@
+# Log Analyzer Configuration
+
+elasticsearch:
+  host: localhost
+  port: 9200
+  index_name: log_analyzer
+  use_ssl: false
+  verify_certs: false
+  username: ""
+  password: ""
+
+log_parser:
+  supported_formats:
+    - apache
+    - nginx
+    - json
+    - syslog
+    - common
+  default_timezone: UTC
+  batch_size: 1000
+
+ml_models:
+  anomaly_detection:
+    model_type: isolation_forest
+    contamination: 0.1
+    n_estimators: 100
+    random_state: 42
+    retrain_interval_hours: 24
+  
+  error_pattern_detection:
+    model_type: clustering
+    n_clusters: 5
+    min_samples: 10
+    retrain_interval_hours: 12
+
+alerting:
+  enabled: true
+  channels:
+    email:
+      enabled: false
+      smtp_server: smtp.gmail.com
+      smtp_port: 587
+      from_email: ""
+      to_emails: []
+    
+    webhook:
+      enabled: false
+      url: ""
+      headers: {}
+    
+    telegram:
+      enabled: false
+      bot_token: ""
+      chat_id: ""
+  
+  thresholds:
+    error_rate_percentage: 5.0
+    anomaly_score_threshold: 0.7
+    consecutive_errors: 10
+    time_window_minutes: 5
+
+monitoring:
+  check_interval_seconds: 60
+  log_file_paths: []
+  real_time_monitoring: false
+
